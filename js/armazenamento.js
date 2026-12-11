@@ -5,7 +5,10 @@ function salvarItens(listaDeItens) {
     localStorage.setItem(CHAVE_ITENS, JSON.stringify(listaDeItens));
   } catch (erro) {
     console.error("Não foi possível salvar os itens:", erro);
-    mostrarMensagem("Não foi possível salvar os dados no navegador.", "erro");
+
+    if (typeof mostrarMensagem === "function") {
+      mostrarMensagem("Não foi possível salvar os dados no navegador.", "erro");
+    }
   }
 }
 
@@ -24,4 +27,25 @@ function carregarItens() {
     console.error("Não foi possível carregar os itens:", erro);
     return null;
   }
+}
+
+function lerCookie(nome) {
+  const cookies = document.cookie.split("; ");
+
+  for (const cookie of cookies) {
+    const [chave, ...resto] = cookie.split("=");
+
+    if (chave === nome) {
+      return decodeURIComponent(resto.join("="));
+    }
+  }
+
+  return null;
+}
+
+function gravarCookie(nome, valor, dias) {
+  const dataExpiracao = new Date();
+  dataExpiracao.setTime(dataExpiracao.getTime() + dias * 24 * 60 * 60 * 1000);
+
+  document.cookie = `${nome}=${encodeURIComponent(valor)}; expires=${dataExpiracao.toUTCString()}; path=/; SameSite=Lax`;
 }
