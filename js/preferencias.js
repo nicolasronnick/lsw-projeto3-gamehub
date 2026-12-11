@@ -52,9 +52,11 @@ function atualizarTextoBotaoTema() {
   if (!botaoTemaPreferencias) return;
 
   const temaEscuroAtivo = document.body.classList.contains("tema-escuro");
-  botaoTemaPreferencias.textContent = temaEscuroAtivo
-    ? "☀️ Tema claro"
-    : "🌙 Tema escuro";
+  botaoTemaPreferencias.textContent = temaEscuroAtivo ? "☀" : "🌙";
+  botaoTemaPreferencias.setAttribute(
+    "aria-label",
+    temaEscuroAtivo ? "Ativar tema claro" : "Ativar tema escuro"
+  );
   botaoTemaPreferencias.setAttribute("aria-pressed", String(temaEscuroAtivo));
 }
 
