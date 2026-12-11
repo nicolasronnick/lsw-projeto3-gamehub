@@ -80,3 +80,12 @@ function aplicarFiltros() {
 
 campoBusca.addEventListener("input", aplicarFiltros);
 filtro.addEventListener("change", aplicarFiltros);
+
+function iniciar() {
+  aplicarPreferencias();
+  itens = carregarItens() || ITENS_INICIAIS;
+  renderizar(itens);
+  darBoasVindas();
+}
+
+iniciar();
