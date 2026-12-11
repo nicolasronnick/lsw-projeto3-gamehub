@@ -51,3 +51,32 @@ formulario.addEventListener("submit", (event) => {
     "sucesso"
   );
 });
+
+function aplicarFiltros() {
+  const termo = campoBusca.value.trim().toLowerCase();
+  const categoria = filtro.value;
+  let visiveis = 0;
+
+  lista.querySelectorAll(".card").forEach((card) => {
+    const titulo = card.querySelector(".card__titulo");
+    const nome = titulo ? titulo.textContent.toLowerCase() : "";
+
+    const combinaBusca = nome.includes(termo);
+    const combinaCategoria =
+      categoria === "todos" || card.dataset.categoria === categoria;
+
+    const mostrar = combinaBusca && combinaCategoria;
+
+    card.classList.toggle("oculto", !mostrar);
+
+    if (mostrar) {
+      visiveis += 1;
+    }
+  });
+
+  contador.textContent =
+    visiveis === 1 ? "1 jogo encontrado" : `${visiveis} jogos encontrados`;
+}
+
+campoBusca.addEventListener("input", aplicarFiltros);
+filtro.addEventListener("change", aplicarFiltros);
