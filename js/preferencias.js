@@ -1,0 +1,7 @@
+function aplicarPreferencias() {
+
+}
+
+function darBoasVindas() {
+
+}
