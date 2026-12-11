@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="GameHub: sistema escolar para cadastro e consulta de jogos."
+    />
+    <title>GameHub — Cadastro de jogos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+
+  <body class="tema-escuro">
+    <header class="cabecalho">
+      <div class="container cabecalho__conteudo">
+        <a class="logo" href="#" aria-label="Página inicial do GameHub">
+          <span class="logo__icone" aria-hidden="true">G</span>
+          <span>Game<span>Hub</span></span>
+        </a>
+
+        <button
+          id="btn-tema"
+          class="botao-tema"
+          type="button"
+          aria-label="Alternar tema claro e escuro"
+          title="Alternar tema"
+        >
+          ☀
+        </button>
+      </div>
+    </header>
+
+    <main class="container conteudo">
+      <div id="mensagem" class="mensagem oculto"></div>
+
+      <section class="apresentacao" aria-labelledby="titulo-pagina">
+        <div>
+          <p class="chamada">SEU CATÁLOGO</p>
+          <h1 id="titulo-pagina">Meus jogos</h1>
+          <p class="subtitulo">Cadastre, encontre e organize seus títulos favoritos.</p>
+        </div>
+
+        <div class="resumo">
+          <div>
+            <span class="resumo__rotulo">Jogos cadastrados</span>
+            <strong class="resumo__numero" id="total">0</strong>
+          </div>
+          <span class="resumo__icone" aria-hidden="true">✦</span>
+        </div>
+      </section>
+
+      <form id="form-cadastro" class="painel formulario">
+        <div class="painel__titulo">
+          <h2>Cadastrar novo jogo</h2>
+          <p>Preencha os dados para adicionar um título ao catálogo.</p>
+        </div>
+
+        <div class="formulario__campos">
+          <label class="campo">
+            <span>Nome do jogo</span>
+            <input
+              id="campo-titulo"
+              type="text"
+              placeholder="Ex.: Orbit Runner"
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="campo">
+            <span>Desenvolvedora</span>
+            <input
+              id="campo-desenvolvedora"
+              type="text"
+              placeholder="Nome do estúdio"
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="campo">
+            <span>Gênero</span>
+            <select id="campo-genero">
+              <option value="acao">Ação</option>
+              <option value="aventura">Aventura</option>
+              <option value="rpg">RPG</option>
+              <option value="simulacao">Simulação</option>
+              <option value="esporte">Esporte</option>
+            </select>
+          </label>
+
+          <label class="campo">
+            <span>Ano de lançamento</span>
+            <input id="campo-ano" type="number" value="2025" min="1970" max="2030" />
+          </label>
+
+          <button class="botao botao--principal" type="submit">+ Cadastrar jogo</button>
+        </div>
+      </form>
+
+      <section class="painel consulta" aria-label="Consulta de jogos">
+        <label class="busca consulta__busca">
+          <span class="busca__icone" aria-hidden="true">⌕</span>
+          <span class="apenas-leitor">Buscar jogo</span>
+          <input
+            id="campo-busca"
+            type="search"
+            placeholder="Buscar por nome do jogo..."
+            autocomplete="off"
+          />
+        </label>
+
+        <label class="consulta__filtro">
+          <span class="apenas-leitor">Filtrar por gênero</span>
+          <select id="filtro">
+            <option value="todos">Todos os gêneros</option>
+            <option value="acao">Ação</option>
+            <option value="aventura">Aventura</option>
+            <option value="rpg">RPG</option>
+            <option value="simulacao">Simulação</option>
+            <option value="esporte">Esporte</option>
+          </select>
+        </label>
+
+        <p id="contador"></p>
+      </section>
+
+      <section id="lista" class="lista" aria-label="Lista de jogos"></section>
+    </main>
+
+    <footer class="rodape">
+      <div class="container rodape__conteudo">
+        <p>GameHub — Projeto 3 — LSW — IFSPB Cajazeiras</p>
+        <p class="rodape__nomes">José Erick · João Victor · Nícolas Ronnick · Pedro Henrique F. Veras</p>
+      </div>
+    </footer>
+
+    <script src="../js/elementos.js"></script>
+    <script src="../js/dados.js"></script>
+    <script src="../js/armazenamento.js"></script>
+    <script src="../js/componentes.js"></script>
+    <script src="../js/preferencias.js"></script>
+    <script src="../js/app.js"></script>
+  </body>
+</html>
