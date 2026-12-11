@@ -22,7 +22,7 @@
       <div class="container cabecalho__conteudo">
         <a class="logo" href="#" aria-label="Página inicial do GameHub">
           <span class="logo__icone" aria-hidden="true">G</span>
-          <span>Game<span>Hub</span></span>
+          <span class="logo__texto">Game<span>Hub</span></span>
         </a>
 
         <button
@@ -56,7 +56,7 @@
         </div>
       </section>
 
-      <form id="form-cadastro" class="painel formulario">
+      <form id="form-cadastro" class="painel formulario" novalidate>
         <div class="painel__titulo">
           <h2>Cadastrar novo jogo</h2>
           <p>Preencha os dados para adicionar um título ao catálogo.</p>
@@ -96,7 +96,7 @@
 
           <label class="campo">
             <span>Ano de lançamento</span>
-            <input id="campo-ano" type="number" value="2025" min="1970" max="2030" />
+            <input id="campo-ano" type="number" value="2025" min="1950" max="2100" />
           </label>
 
           <button class="botao botao--principal" type="submit">+ Cadastrar jogo</button>
