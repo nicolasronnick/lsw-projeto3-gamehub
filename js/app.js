@@ -1,44 +1,44 @@
 formulario.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const titulo = campoTitulo.value.trim();
-  const estudio = campoEstudio.value.trim();
-  const notaTexto = campoNota.value.trim();
-  const plataforma = campoPlataforma.value.trim();
+  const nome = campoNome.value.trim();
+  const desenvolvedora = campoDesenvolvedora.value.trim();
+  const genero = campoGenero.value.trim();
+  const anoTexto = campoAno.value.trim();
 
-  if (!titulo) {
-    mostrarMensagem("Preencha o título do jogo.", "erro");
+  if (!nome) {
+    mostrarMensagem("Preencha o nome do jogo.", "erro");
     return;
   }
 
-  if (!estudio) {
-    mostrarMensagem("Preencha o estúdio do jogo.", "erro");
+  if (!desenvolvedora) {
+    mostrarMensagem("Preencha a desenvolvedora do jogo.", "erro");
     return;
   }
 
-  if (notaTexto === "") {
-    mostrarMensagem("Informe a nota do jogo (de 0 a 10).", "erro");
+  if (!genero) {
+    mostrarMensagem("Escolha o gênero do jogo.", "erro");
     return;
   }
 
-  const nota = Number(notaTexto);
-
-  if (Number.isNaN(nota) || nota < 0 || nota > 10) {
-    mostrarMensagem("A nota precisa ser um número entre 0 e 10.", "erro");
+  if (anoTexto === "") {
+    mostrarMensagem("Informe o ano do jogo.", "erro");
     return;
   }
 
-  if (!plataforma) {
-    mostrarMensagem("Escolha a plataforma do jogo.", "erro");
+  const ano = Number(anoTexto);
+
+  if (Number.isNaN(ano) || ano < 1950 || ano > 2100) {
+    mostrarMensagem("Informe um ano entre 1950 e 2100.", "erro");
     return;
   }
 
   const novoJogo = {
     id: Date.now(),
-    titulo,
-    estudio,
-    nota,
-    plataforma,
+    nome,
+    desenvolvedora,
+    genero,
+    ano,
     favorito: false,
   };
 
@@ -47,7 +47,7 @@ formulario.addEventListener("submit", (event) => {
   renderizar(itens);
   formulario.reset();
   mostrarMensagem(
-    `O jogo "${titulo}" foi adicionado à sua biblioteca!`,
+    `O jogo "${nome}" foi adicionado à sua biblioteca!`,
     "sucesso"
   );
 });
