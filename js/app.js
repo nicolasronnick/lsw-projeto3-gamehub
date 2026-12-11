@@ -1,7 +1,7 @@
 formulario.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const nome = campoNome.value.trim();
+  const nome = campoTitulo.value.trim();
   const desenvolvedora = campoDesenvolvedora.value.trim();
   const genero = campoGenero.value.trim();
   const anoTexto = campoAno.value.trim();
